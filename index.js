@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -20,10 +19,10 @@ app.get('/', (req, res) => {
   res.sendFile('public/Customers.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/api/watchlist', async (req, res) => {
+  console.log('Attempting to get watchlist...');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase.from('watchlist').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -36,31 +35,39 @@ app.get('/customers', async (req, res) => {
     res.json(data);
   }
 });
+app.get('/api/recalls', async (req, res) => {
+  console.log('Attempting to get all Recalls');
+  const response = await fetch("https://www.fsis.usda.gov/fsis/api/recall/v/1");
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+  console.log(response.status);
+  const data = await response.json();
+  
+
+  //slice to stay under vercel limit
+  const filteredRecalls = data.slice(0, 50);
+  res.json(filteredRecalls);
+});
+
+app.post('/api/watchlist', async (req, res) => {
+  console.log('Attempting to save recall...');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
+  const title = req.body.title;
+  const recall_date = req.body.recall_date;
+  const url = req.body.url;
 
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
-
+if (!title || !recall_date || !url) {
+  res.statusCode = 400;
+  res.json({ Message: 'missing required information'});
+  return;
+}
   const { data, error } = await supabase
-    .from('customer')
+    .from('watchlist')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        title: title,
+        recall_date: recall_date,
+        url: url,
       },
     ])
     .select();
