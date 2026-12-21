@@ -37,9 +37,17 @@ app.get('/api/watchlist', async (req, res) => {
 });
 app.get('/api/recalls', async (req, res) => {
   console.log('Attempting to get all Recalls');
-  const response = await fetch("https://www.fsis.usda.gov/fsis/api/recall/v/1");
-
-  console.log(response.status);
+  const response = await fetch("https://www.fsis.usda.gov/fsis/api/recall/v/1", {
+    headers: {
+      "Accept": "application/json",
+      "User-Agent": "RecallCheck/1.0"
+    }
+});  console.log(response.status);
+if (!response.ok) {
+  res.statusCode = 502;
+  res.json({ message: "Could not retrieve USDA recalls" });
+  return;
+}
   const data = await response.json();
   
 
