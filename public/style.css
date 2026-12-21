@@ -34,3 +34,19 @@ nav a:hover {
     max-width: 600px;
     margin: auto;
 }
+.home-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.home-title img {
+    width: 200px;
+    max-width: 22vw;
+    mix-blend-mode: multiply;
+}
+
+.home-title img:last-child {
+    transform: scaleX(-1);
+}
