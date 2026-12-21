@@ -17,41 +17,65 @@ Desktop users of Google Chrome, Microsoft Edge and Mozilla Firefox
 ## Developer Manual
 [Developer Manual](docs/DeveloperManual.md)
 
-| Location | Role |
-| --- | --- |
-| `index.js` | Node.js and Express server, USDA request and Supabase queries |
-| `public/` | HTML pages, browser JavaScript and shared `style.css` |
-| `public/home.js` | Carousel |
-| `public/recalls.js` | Search, filtering, chart and watchlist saves |
-| `public/about.js` | Saved notices and official links |
-
-
 ### Installation
-You need Git, Node.js, npm and a Supabase project.
-```sh
+- Install Node.js and Git.
+- Clone the repository and install the required dependencies.
+```bash
 git clone https://github.com/rileyou/377FinalProject.git
 cd 377FinalProject
 npm install
 ```
-The HTML pages load Swiper and Chart.js from a CDN.
 
-#### Supabase
+- Yo need a Supabase project and a table named `watchlist` with the following columns.
 
-Use the `public.watchlist` table.
+| Column | Data Type |
+|--------|-----------|
+| id | int8 (Primary Key, Auto-generated) |
+| created_at | timestamptz (Default now()) |
+| title | text |
+| recall_date | date |
+| url | text |
 
-| Column | Type | Value |
-| --- | --- | --- |
-| `id` | bigint | Generated primary key |
-| `created_at` | timestamp with time zone | Insertion time |
-| `title` | text | Notice title |
-| `recall_date` | date | Notice date |
-| `url` | text | Official notice URL |
+- Configure the appropriate select and insert permissions for the server.
 
+- Create a `.env` file
 
-Create a local `.env` file. Replace the placeholders with the project values. 
-
-```dotenv
-SUPABASE_URL=your_supabase_project_url
+```env
+SUPABASE_URL=your_supabase_url
 SUPABASE_KEY=your_supabase_key
 ```
 
+### Running the Application
+
+- Open a terminal in the main project directory and run the following command:
+
+```bash
+node index.js
+```
+- Open http://localhost:3000 in your browser.
+
+### Testing
+
+The application can be only be tested manually
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/recalls | Retrieves up to 50 recall notices and public health alerts from the USDA FSIS Recall API. |
+| GET | /api/watchlist | Retrieves all saved recall notices from the Supabase watchlist table. |
+| POST | /api/watchlist | Saves a recall notice to the Supabase watchlist table using its title, recall_date and url. |
+
+### Known Bugs and Future Development
+
+**Known Bugs and Limitations**
+
+- Users can save the same recall to the watchlist multiple times.
+- Search results are limited to 50 notices retrieved from the USDA API
+- All users share the one watchlist rather than individual watchlists.
+
+**Planned Improvements**
+
+- Prevent duplicate watchlist entries.
+- Allow users to remove saved recalls.
+- Implement individual user accounts and personal watchlists.
