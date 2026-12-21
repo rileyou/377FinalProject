@@ -1,0 +1,39 @@
+<html>
+  <head>
+    <title>RecallCheck - Recalls</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script src="recalls.js" defer></script>
+  </head>
+  <body>
+    <h1>Browse Recalls and Alerts</h1>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recalls.html">Recalls</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <label for="search">Search:</label>
+    <input type="text" id="search" placeholder="Enter a product name" />
+
+    <label for="filter">Filter:</label>
+    <select id="filter">
+      <option>All</option>
+      <option>Active Recall</option>
+      <option>Closed Recall</option>
+      <option>Public Health Alert</option>
+    </select>
+    <h2>Notices by Type</h2>
+    <div id="chartDiv">
+      <canvas id="recallChart"></canvas>
+    </div>
+
+    <h2>Recall Results</h2>
+    <div id="recallContainer"></div>
+  </body>
+</html>

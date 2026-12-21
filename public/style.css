@@ -1,0 +1,36 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: aliceblue;
+    color: #20354a;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    line-height: 1.5;
+}
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    background-color: #20354a;
+    padding: 15px;
+    border-radius: 8px;
+}
+nav a {
+    color: white;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.swiper-slide {
+    text-align: center;
+    padding: 30px 60px;
+    box-sizing: border-box;
+    background-color: aliceblue;
+    margin: 0;
+}
+#chartDiv {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+}
