@@ -40,7 +40,7 @@ app.get('/api/recalls', async (req, res) => {
   const response = await fetch("https://www.fsis.usda.gov/fsis/api/recall/v/1", {
     headers: {
       "Accept": "application/json",
-      "User-Agent": "RecallCheck/1.0"
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
     }
 });  console.log(response.status);
 if (!response.ok) {
